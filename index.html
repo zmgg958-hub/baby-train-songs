@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="theme-color" content="#fffaf0">
+<title>宝宝出发啦 · 亲子跟唱本</title>
+<meta name="description" content="12 首交通工具英文儿歌。一起看宝宝开火车、种小树、救小猫，边听边唱。含中英逐句歌词和纯伴奏。">
+<meta property="og:title" content="宝宝出发啦 · 亲子跟唱本">
+<meta property="og:description" content="12 首交通工具动画儿歌，跟宝宝一起学英文。">
+<meta property="og:image" content="media/01.webp">
+<link rel="icon" href="train.svg">
+<link rel="stylesheet" href="app.css">
+<script defer src="tracks.js"></script><script defer src="app.js"></script>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" class="defs" aria-hidden="true">
+<symbol id="share" viewBox="0 0 24 24"><path d="M9 14l6-6m-3-1 2.4-2.4a4 4 0 0 1 5.7 5.7l-3.5 3.5A4 4 0 0 1 12 14M12 17l-2.4 2.4a4 4 0 0 1-5.7-5.7l3.5-3.5A4 4 0 0 1 12 10"/></symbol>
+<symbol id="note" viewBox="0 0 24 24"><path d="M9 17V6l12-3v12M9 10l12-3"/><ellipse cx="5.8" cy="17.5" rx="3.2" ry="2.9"/><ellipse cx="17.8" cy="15" rx="3.2" ry="2.9"/></symbol>
+<symbol id="video" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="4"/><path d="m10 9 5 3-5 3z" fill="currentColor"/></symbol>
+<symbol id="mic" viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 11a7 7 0 1 0 14 0M12 18v4m-3 0h6"/></symbol>
+<symbol id="play" viewBox="0 0 24 24"><path d="M6 5q0-2 2-1l12 7q2 1 0 2L8 20q-2 1-2-1Z" fill="currentColor"/></symbol>
+<symbol id="next" viewBox="0 0 24 24"><path d="m5 5 10 7-10 7zM19 5v14" fill="currentColor"/></symbol>
+<symbol id="headphones" viewBox="0 0 24 24"><path d="M3 14v-2a9 9 0 1 1 18 0v2"/><rect x="3" y="12" width="5" height="8" rx="2"/><rect x="16" y="12" width="5" height="8" rx="2"/></symbol>
+<symbol id="hands" viewBox="0 0 24 24"><path d="M12 20S2 14 2 8a5.2 5.2 0 0 1 10-1 5.2 5.2 0 0 1 10 1c0 6-10 12-10 12Z" fill="currentColor"/></symbol>
+<symbol id="list" viewBox="0 0 24 24"><path d="M3 5h17M3 11h9M3 17h6M16 12l7 4-7 4z"/></symbol>
+</svg>
+<header>
+ <div class="brand"><img src="train.svg" width="71" height="64" alt=""><div><h1>宝宝出发啦</h1><span lang="en">BABY ON THE MOVE</span></div></div>
+ <div class="toplinks"><a href="#songs"><svg><use href="#list"/></svg>选曲</a><button id="shareAll"><svg><use href="#share"/></svg>分享跟唱本</button></div>
+</header>
+<main>
+ <section class="stage" id="stage" aria-label="亲子跟唱本">
+  <div class="screen">
+   <div class="picture">
+    <video id="movie" playsinline preload="none" poster="media/01.webp" aria-label="儿歌动画"></video>
+    <audio id="music" preload="none" hidden></audio>
+    <button id="start" aria-label="播放"><svg><use href="#play"/></svg></button>
+    <div class="error" hidden>未能载入，<button id="retry">重新播放</button></div>
+   </div>
+   <div class="songtitle"><div><h2 id="songName">小火车翻山啦</h2><p id="english" lang="en">Choo Choo, Over the Hill</p></div>
+    <div class="prevnext"><button id="previous" aria-label="上一首" title="上一首"><svg><use href="#next"/></svg></button><button id="forward" aria-label="下一首" title="下一首"><svg><use href="#next"/></svg></button></div>
+   </div>
+   <div class="modes" aria-label="播放方式">
+    <button aria-pressed="true" data-mode="video"><svg><use href="#video"/></svg>看动画</button>
+    <button aria-pressed="false" data-mode="vocal"><svg><use href="#headphones"/></svg>只听歌</button>
+    <button aria-pressed="false" data-mode="band"><svg><use href="#mic"/></svg>唱伴奏</button>
+   </div>
+  </div>
+  <aside>
+   <div class="lyrictop"><h2><svg><use href="#note"/></svg>跟着唱</h2><button id="lang" aria-pressed="true">中英对照</button></div>
+   <div id="words" aria-label="点击歌词可跳到对应位置"></div>
+   <div class="together"><h3><svg><use href="#hands"/></svg>亲子小游戏</h3><p id="hint"></p></div>
+  </aside>
+ </section>
+ <div class="details"><span id="arrangement"></span><button id="shareOne"><svg><use href="#share"/></svg>分享这首歌</button></div>
+ <section id="songs">
+  <div class="library"><h2>交通工具儿歌 <small>12 首</small></h2>
+   <div class="actions"><button id="medley"><svg><use href="#video"/></svg>58 秒串烧</button><button id="all" aria-pressed="false"><svg><use href="#play"/></svg><span>全部连播</span></button></div>
+  </div>
+  <div id="tracks"></div>
+ </section>
+ <footer>宝宝出发啦 · 亲子跟唱本 <span>原创英文词曲，合成女声演唱</span></footer>
+</main>
+<div role="status" id="toast"></div>
+<dialog id="manual"><form method="dialog"><b>复制分享链接</b><input readonly aria-label="分享链接"><button>完成</button></form></dialog>
+<noscript>请允许浏览器运行 JavaScript，即可播放儿歌。</noscript>
+</body></html>
